@@ -273,5 +273,35 @@ Resets the profile by emptying the counters buffer.
 `ProfileCollection`
 -------------------
 
+Shorthand for a (specified) collection of Profile objects. Doesn't add any features of its own.
+
+###Example
+
+```javascript
+var pc = sntls.ProfileCollection.create();
+pc.setItem('foo', sntls.Profile.create());
+pc.inc('hello');
+pc.setItem('bar', sntls.Profile.create());
+pc.inc('hello');
+pc.getCounters().items; // {foo: {hello: 2}, bar: {hello: 1}}
+```
+
 `Profiled`
 ----------
+
+*Trait* allowing objects to be profiled and/or to contribute to profiles of other objects.
+
+###`.initProfiled(profileId, [profiles])`
+
+ver: 0.2.0, chainable
+
+Initializes profile for the current instance. Creates a `.profile` property on the object.
+
+- `profileId` (string): String that identifies the current object in a profile collection. Each profiled instance is issued a profile collection under its `.profile` property, not single profile. This way, any contribution to the profile will be reflected in all profiles and consequently those objects by which they were created.
+- `profiles` (ProfileCollection): Optional profile collection. When specified, the current profiled object will add its own profile to this collection. When ommitted, a new profile collection will be created with one profile in it.
+
+###`.getProfile()`
+
+ver: 0.2.0, returns: ProfileCollection
+
+Retrieves the `.profile` property of the profiled object.
