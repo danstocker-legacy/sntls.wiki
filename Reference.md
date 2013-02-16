@@ -93,6 +93,41 @@ Merges current collection with another collection. Collections must have common 
 
 - `collection` (Collection)
 
+###`.keys([re])`
+
+ver: 0.1.0, returns: array of string
+
+Retrieves item keys as an array, optionally filtered by a RegExp or string prefix. The order of keys in the array is not defined.
+
+- `re` (RegExp,string): Filter expression. Only those item names will be returned that fit the regexp or prefix.
+
+```javascript
+var c = Collection.create({
+    foo: 1,
+    bar: 10,
+    forum: 100
+});
+c.keys(); // ['foo', 'bar', 'forum']
+c.keys('fo'); // ['foo', 'forum']
+```
+
+###`.filter(selector)`
+
+ver: 0.1.0, returns: collection
+
+Filters collection according to a selector expression. The returned collection will be an instance of the same class as the current collection, and will contain items fitting the selector.
+
+- `selector` (function,string,RegExp): Expression that specifies which items to keep in the filtered result. When string or RegExp, the same rules apply as with `.keys()`. When function, `selector` receives the item as `this` and the item name as first argument, and is expected to return true or false depending on whether the current item is to be included in the filtered result.
+
+####Example
+
+```javascript
+// filters items with value higher than 50
+c.filter(function (itemName) {
+    return this > 50;
+}).items; // {forum: 100}
+```
+
 `JournalingCollection`
 ----------------------
 
