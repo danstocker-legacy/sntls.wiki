@@ -79,6 +79,20 @@ Removes an item form the collection. Fails silently if item does not exist.
 
 - `itemName` (string)
 
+###`.clone()`
+
+ver: 0.2.0, chainable
+
+Clones collection, ie. creates an instance of the same collection class and initializes it with a shallow copy of the current items buffer.
+
+###`.merge(collection)`
+
+ver: 0.2.0, returns: collection
+
+Merges current collection with another collection. Collections must have common base classes otherwise merging will fail. Returns merged collection in a new instance. Current collection and argument remain unchanged.
+
+- `collection` (Collection)
+
 `JournalingCollection`
 ----------------------
 
