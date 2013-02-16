@@ -79,6 +79,12 @@ Removes an item form the collection. Fails silently if item does not exist.
 
 - `itemName` (string)
 
+###`.clear()`
+
+ver: 0.1.0, chainable
+
+Clears collection by removing all items and re-setting count to zero.
+
 ###`.clone()`
 
 ver: 0.2.0, chainable
@@ -105,10 +111,10 @@ Retrieves item keys as an array, optionally filtered by a RegExp or string prefi
 var c = Collection.create({
     foo: 1,
     bar: 10,
-    forum: 100
+    force: 100
 });
-c.keys(); // ['foo', 'bar', 'forum']
-c.keys('fo'); // ['foo', 'forum']
+c.keys(); // ['foo', 'bar', 'force']
+c.keys('fo'); // ['foo', 'force']
 ```
 
 ###`.filter(selector)`
@@ -125,7 +131,65 @@ Filters collection according to a selector expression. The returned collection w
 // filters items with value higher than 50
 c.filter(function (itemName) {
     return this > 50;
-}).items; // {forum: 100}
+}).items; // {force: 100}
+```
+
+###`.asArray()`
+
+ver: 0.1.0, returns: array
+
+Retrieves collection items in an array, without item name information. Item order is not defined.
+
+###`.asSortedArray(comparator)`
+
+ver: 0.1.0, returns: array
+
+Retrieves collection items in an array, without name information, odered by item names, or, when a comparator function is specified, in the order defined by that (see `Array.sort()`).
+
+- `comparator` (function): Comparator function for sorting items by item names.
+
+###`.forEach(handler)`
+
+ver: 0.1.0, chainable
+
+Iterates over collection items and calls the provided handler function on each. Iteration order is undefined.
+
+- `handler` (function): Callback to be called on each item. The callback handler receives the current item as `this`, the item name as first argument, and all other arguments passed to `.forEach()` as the rest of its arguments.
+
+Iteration commences according to the **initial state** of the collection, with regards to item names and item count. Therefore, any handler function changing the collection will not thwart the iteration process.
+
+####Example
+
+```javascript
+c.forEach(function (itemName, extraParam) {
+    alert(itemName + this + extraParam);
+}, 'foo'); // outputs: 'foo1foo', 'bar10foo', 'force100foo'
+```
+
+###`.forNext(handler)`
+
+ver: 0.1.1, chainable
+
+Iterates over collection items and calls the provided handler function on each in the order of item names. Other than that, the method behaves the same way as `.forEach()`.
+
+###`.callEach(methodName)`
+
+ver: 0.1.0, returns: collection
+
+Calls a specified method on each item (assuming they're objects and have a method by the given name), and gathers their results in a collection, which is then returned.
+
+- `methodName` (string): Name of method to be called one each item.
+
+The rest of the arguments are forwarded to the method calls.
+
+####Example
+
+```javascript
+var c = Collection.create({
+    foo: "bar",
+    hello: "world"
+});
+c.callEach('split').items; // {foo: ['b', 'a', 'r'], hello: ['h', 'e', 'l', 'l', 'o']}
 ```
 
 `JournalingCollection`
