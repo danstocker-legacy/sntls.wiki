@@ -8,6 +8,18 @@ Reference
 
 The collection constructor accepts an optional argument of initial items.
 
+###`.items`
+
+ver: 0.1.0, type: Object
+
+Object buffer that stores collection items. Writable and public, but for *read-only* operations only. Changing its contents directly may lead to inconsistent collection state.
+
+###`.count`
+
+ver: 0.1.0, type: Number
+
+Number of items in the collection. Writable, but not to be changed externally.
+
 ###`.of(template)`
 
 ver: 0.1.1, returns: collection
