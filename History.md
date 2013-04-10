@@ -1,6 +1,28 @@
 History
 =======
 
+0.3.0
+-----
+
+This version has some new classes as well as breaking (API) changes.
+
+- Callback argument list changed in collection iteration methods (`.forEach()`, `.forNext()`) to conform with ES standards
+- Renamed `sntls.Collection.merge()` to `.mergeWith()`
+- Conflict resolution when merging collections
+- Collection mapping (`sntls.Collection.map()`)
+- Collection type switch (`sntls.Collection.asType()`)
+- Class `sntls.Path` for managing object paths
+- Classes `sntls.OrderedList` and `sntls.OrderedStringList` for managing and fast querying of arrays 
+- Class `sntls.Dictionary` for lookup / dictionary management
+- Class `sntls.StateMatrix` and trait `sntls.Stateful` for stateful classes
+- Class `sntls.Tree` for building and accessing tree-like object structures (more functionality will be added)
+- Safer collection iteration
+- Path resolution addes to `utils` namespace
+- Heavy annotation improvements (jsDoc)
+- Lib prepared for NPM
+- Added [node-webkit](https://github.com/rogerwang/node-webkit) compatibility
+- Various fixes and improvements
+
 0.2.0
 -----
 
