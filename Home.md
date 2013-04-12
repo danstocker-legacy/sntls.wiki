@@ -16,6 +16,7 @@ Contents
 
 - [[Collection]]
 - [[JournalingCollection]]
+- [[OrderedList]]
 - [[Profile]]
 - [[ProfileCollection]]
 - [[Profiled]]
