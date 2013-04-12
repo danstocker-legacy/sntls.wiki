@@ -1,6 +1,12 @@
 History
 =======
 
+0.3.1
+-----
+
+- Missing classes added to build config (and thus to downloads)
+- Readme and package update
+
 0.3.0
 -----
 
