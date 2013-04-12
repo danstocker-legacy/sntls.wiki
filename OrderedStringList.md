@@ -2,6 +2,8 @@ Ordered list extended with functionality specific to strings: fast prefix-based 
 
 ###`.getRangeByPrefix(prefix)`
 
+ver: 0.3.0, returns array
+
 Retrieves items from the list matching the specified prefix.
 
 - `prefix` (string)
