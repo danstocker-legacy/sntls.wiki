@@ -29,7 +29,7 @@ Creates a **specified collection** that is based on a template object. Specified
 ```javascript
 var specified;
 specified = sntls.Collection.of(Array);
-specified = sntls.Collection.of(Troop.Base);
+specified = sntls.Collection.of(troop.Base);
 specified = sntls.Collection.of(['foo', 'bar']);
 specified = sntls.Collection.of({
     foo: function () {},
