@@ -1,0 +1,97 @@
+Represents a path in a tree-like structure, where each part of the array corresponds to a node name in the tree. The path is essentially an array of strings.
+
+###constructor(path)
+
+Constructs path instance and populates it with path information.
+
+- `path` (string,string[]): Path in either string representation (eg. "this.is.a.path") or array representation (eg. ['this', 'is', 'a', 'path']).
+
+###`.asArray`
+
+ver: 0.3.0, type: array of strings
+
+Path in array representation. Not to be modified.
+
+###`.clone()`
+
+ver: 0.3.0, returns `sntls.Path` or derived
+
+Returns a new instance of the same class as the current path, initialized with identical path information.
+
+###`.trim()`
+
+ver: 0.3.0, returns `sntls.Path` or derived
+
+Chips off the last key from the path and returns it in a new instance of the current path class.
+
+####Example
+
+```javascript
+var p = sntls.Path.create('test.path.it.is');
+p.trim().asArray // ['test', 'path', 'it']
+```
+
+###`.prepend(path)`
+
+ver: 0.3.0, returns `sntls.Path` or derived
+
+Prepends the current path with the specified path.
+
+- `path` (string,string[],sntls.Path): Path to prepend the current path with.
+
+####Example
+
+```javascript
+var p = sntls.Path.create('test.path');
+p.prepend('foo.bar').asArray // ['foo', 'bar', 'test', 'path']
+```
+
+###`.resolve(context)`
+
+version 0.3.0: returns *
+
+Attempts to fetch the data stored on the path relative to the context object. Returns whatever it finds there, or if the specified path does not exist on the context, `undefined`.
+
+- `context` (object): Context object
+
+###Example
+
+```javascript
+var p = sntls.Path.create('foo.bar');
+p.resolve({
+    foo: {bar: 'hello'}
+}) // "hello"
+p.resolve({}) // undefined
+```
+
+###`.resolveOrBuild(context)`
+
+version 0.3.0: returns object
+
+Same as `.resolve()` except when path does not exist on context, it creates it.
+
+###`.equal(path)`
+
+ver: 0.3.0, returns boolean
+
+Checks whether current path and remote path are identical by value.
+
+- `path` (string,string[],sntls.Path): Path in any of the available representations
+
+####Example
+
+```javascript
+var p = sntls.Path.create('foo.bar');
+p.equal('foo.bar') // true
+p.equal('hello.world') // false
+```
+
+###`.toString()`
+
+ver: 0.3.0, returns string
+
+Returns the string representation for the path, keys separated by dots.
+
+####Example
+
+`sntls.Path.create(['test', 'path']).toString() // "test.path"`
