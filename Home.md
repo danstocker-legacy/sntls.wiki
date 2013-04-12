@@ -16,10 +16,16 @@ Contents
 
 - [[Collection]]
 - [[JournalingCollection]]
+- [[Dictionary]]
 - [[OrderedList]]
+- [[OrderedStringList]]
 - [[Profile]]
 - [[ProfileCollection]]
 - [[Profiled]]
+- [[StateMatrix]]
+- [[Stateful]]
+- [[Path]]
+- [[Tree]]
 
 ###Other
 
