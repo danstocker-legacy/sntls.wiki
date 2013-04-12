@@ -28,15 +28,15 @@ Creates a **specified collection** that is based on a template object. Specified
 
 ```javascript
 var specified;
-specified = Collection.of(Array);
-specified = Collection.of(Troop.Base);
-specified = Collection.of(['foo', 'bar']);
-specified = Collection.of({
+specified = sntls.Collection.of(Array);
+specified = sntls.Collection.of(Troop.Base);
+specified = sntls.Collection.of(['foo', 'bar']);
+specified = sntls.Collection.of({
     foo: function () {},
     bar: function () {}
 });
 
-Collection.of(String).create({
+sntls.Collection.of(String).create({
     foo: "hello",
     bar: "world"
 }).split().items; // {foo: ['h', 'e', 'l', 'l', 'o'], bar: ['w', 'o', 'r', 'l', 'd']}
@@ -112,7 +112,7 @@ Retrieves item keys as an array, optionally filtered by a RegExp or string prefi
 - `re` (RegExp,string): Filter expression. Only those item names will be returned that fit the regexp or prefix.
 
 ```javascript
-var c = Collection.create({
+var c = sntls.Collection.create({
     foo: 1,
     bar: 10,
     force: 100
@@ -190,7 +190,7 @@ Maps a collection to a new collection of type `returnType`, using the specified 
 ```javascript
 c.map(function (item) {
     return 'hello' + item;
-}, Collection.of(String));
+}, sntls.Collection.of(String));
 ```
 
 This will return a specified (string) collection with the items: `{foo: "hello1", bar: "hello10", force: "hello100"}`.
@@ -208,7 +208,7 @@ The rest of the arguments are forwarded to the method calls.
 ####Example
 
 ```javascript
-var c = Collection.create({
+var c = sntls.Collection.create({
     foo: "bar",
     hello: "world"
 });
