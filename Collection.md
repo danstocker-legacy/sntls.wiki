@@ -87,9 +87,17 @@ ver: 0.2.0, chainable
 
 Clones collection, ie. creates an instance of the same collection class and initializes it with a shallow copy of the current items buffer.
 
-###`.merge(collection)`
+###`.asType(returnType)`
 
-ver: 0.2.0, returns: collection
+ver: 0.3.0, returns: collection
+
+- `returnType` (Collection): Collection class. The returned collection will be an instance of this class, initialized with the caller's items. In fact, the returned collection and the caller will share the same `items` property by reference, thus changes made by one will be reflected in the other.
+
+It is strongly recommended that the caller of `.asType()` is discarded and inly the result is used afterwards.
+
+###`.mergeWith(collection)`
+
+ver: 0.3.0, returns: collection
 
 Merges current collection with another collection. Collections must have common base classes otherwise merging will fail. Returns merged collection in a new instance. Current collection and argument remain unchanged.
 
@@ -146,19 +154,19 @@ Retrieves collection items in an array, without name information, odered by item
 
 ###`.forEach(handler)`
 
-ver: 0.1.0, chainable
+ver: 0.3.0, chainable
 
 Iterates over collection items and calls the provided handler function on each. Iteration order is undefined.
 
-- `handler` (function): Callback to be called on each item. The callback handler receives the current item as `this`, the item name as first argument, and all other arguments passed to `.forEach()` as the rest of its arguments.
+- `handler` (function): Callback to be called on each item. The callback handler receives the current item as first argument, item name as second argument, and all other arguments passed to `.forEach()` as the rest of its arguments. The collection instance is passed as `this`.
 
 Iteration commences according to the **initial state** of the collection, with regards to item names and item count. Therefore, any handler function changing the collection will not thwart the iteration process.
 
 ####Example
 
 ```javascript
-c.forEach(function (itemName, extraParam) {
-    alert(itemName + this + extraParam);
+c.forEach(function (item, itemName, extraParam) {
+    alert(itemName + item + extraParam);
 }, 'foo'); // outputs: 'foo1foo', 'bar10foo', 'force100foo'
 ```
 
@@ -167,6 +175,25 @@ c.forEach(function (itemName, extraParam) {
 ver: 0.1.1, chainable
 
 Iterates over collection items and calls the provided handler function on each in the order of item names. Other than that, the method behaves the same way as `.forEach()`.
+
+###`.map(handler, [returnType])`
+
+ver: 0.3.0, returns: collection
+
+Maps a collection to a new collection of type `returnType`, using the specified handler to create each item in the new collection.
+
+- `handler` (function): Takes the arguments `item` and `itemName`, and is expected to return the mapped item for the new collection. Original collection is passed as `this`.
+- `returnType` (Collection): Optional class object derived from `sntls.Collection`. The resulting colleciton will be of this class.
+
+####Example
+
+```javascript
+c.map(function (item) {
+    return 'hello' + item;
+}, Collection.of(String));
+```
+
+This will return a specified (string) collection with the items: `{foo: "hello1", bar: "hello10", force: "hello100"}`.
 
 ###`.callEach(methodName)`
 
