@@ -8,6 +8,12 @@ Constructs a dictionary, initialized with the items passed in the optional argum
 
 - `items` (object): Initial dictionary item buffer.
 
+###`.items`
+
+ver: 0.3.0, type: object
+
+Dictionary buffer. For read-only use only.
+
 ###`addItem(key, value)`
 
 ver: 0.3.0, chainable
