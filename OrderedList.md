@@ -22,6 +22,15 @@ Adds a single value to the list and returns the position where the value was ins
 
 - `value` (string,number): Value to be inserted.
 
+####Example
+
+```javascript
+var ol = sntls.OrderedList.create(['b', 'c']);
+var pos = ol.addItem('a');
+pos // 0
+ol.items // ['a', 'b', 'c']
+```
+
 ###`.addItems(values)`
 
 ver: 0.3.0, chainable
@@ -37,6 +46,15 @@ ver: 0.3.0, returns: number
 Removes the first available item matching the value and returns the affected position. Returns -1 when the value is not present in the list.
 
 - `value` (string,number): Value to be removed from the list.
+
+####Example
+
+```javascript
+var ol = sntls.OrderedList.create(['b', 'c', 'a']);
+var pos = ol.removeItem('b');
+pos // 1
+ol.items // ['a', 'c']
+```
 
 ###`.removeItems(values)`
 
@@ -60,6 +78,15 @@ Determines the array position where the specified value would be spliced into or
 
 - `value` (string,number): Value being searched in the list.
 
+####Example
+
+```javascript
+var ol = sntls.OrderedList.create(['foo', 'bar', 'bee']);
+ol.spliceIndexOf('bee') // 1
+ol.spliceIndexOf('ban') // 0
+ol.spliceIndexOf('fun') // 3
+```
+
 ###`.getRange(startValue, endValue)`
 
 ver: 0.3.0, returns array
@@ -68,3 +95,12 @@ Returns list items in a sorted array starting from `startValue` up to but not in
 
 - `startValue` (string,number)
 - `endValue` (string,number)
+
+####Example
+
+```javascript
+var ol = sntls.OrderedList.create(['foo', 'bar', 'ban', 'bee']);
+ol.getRange('bar', 'foo') // ['bar', 'bee', 'foo']
+ol.getRange('a', 'bee') // ['ban', 'bar', 'bee']
+ol.getRange('foo', 'fun') // ['foo']
+```
