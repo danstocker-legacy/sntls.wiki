@@ -39,4 +39,6 @@ Retrieves the load associated with the transition specified by `startStateName` 
 - `endsStateName` (string): Name of the state in which the transition ends
 
 ####Example
-`sm.getLoad('home', 'wrok') // 'bus'`
+```javascript
+sm.getLoad('home', 'work') // 'bus'
+```
