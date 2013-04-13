@@ -18,7 +18,7 @@ Number of items in the collection. Writable, but not to be changed externally.
 
 ###`.of(template)`
 
-ver: 0.1.1, returns: collection
+ver: 0.1.1, returns: `sntls.Collection`
 
 Creates a **specified collection** that is based on a template object. Specified collections inherit all methods from the template except for `.init` if there is any. Calling such methods call the same function on each collection item and return a generic collection with the results.
 
@@ -89,7 +89,7 @@ Clones collection, ie. creates an instance of the same collection class and init
 
 ###`.asType(returnType)`
 
-ver: 0.3.0, returns: collection
+ver: 0.3.0, returns: `sntls.Collection`
 
 - `returnType` (Collection): Collection class. The returned collection will be an instance of this class, initialized with the caller's items. In fact, the returned collection and the caller will share the same `items` property by reference, thus changes made by one will be reflected in the other.
 
@@ -97,7 +97,7 @@ It is strongly recommended that the caller of `.asType()` is discarded and inly 
 
 ###`.mergeWith(collection)`
 
-ver: 0.3.0, returns: collection
+ver: 0.3.0, returns: `sntls.Collection`
 
 Merges current collection with another collection. Collections must have common base classes otherwise merging will fail. Returns merged collection in a new instance. Current collection and argument remain unchanged.
 
@@ -123,7 +123,7 @@ c.keys('fo'); // ['foo', 'force']
 
 ###`.filter(selector)`
 
-ver: 0.1.0, returns: collection
+ver: 0.1.0, returns: `sntls.Collection`
 
 Filters collection according to a selector expression. The returned collection will be an instance of the same class as the current collection, and will contain items fitting the selector.
 
@@ -178,7 +178,7 @@ Iterates over collection items and calls the provided handler function on each i
 
 ###`.map(handler, [returnType])`
 
-ver: 0.3.0, returns: collection
+ver: 0.3.0, returns: `sntls.Collection`
 
 Maps a collection to a new collection of type `returnType`, using the specified handler to create each item in the new collection.
 
@@ -197,7 +197,7 @@ This will return a specified (string) collection with the items: `{foo: "hello1"
 
 ###`.callEach(methodName)`
 
-ver: 0.1.0, returns: collection
+ver: 0.1.0, returns: `sntls.Collection`
 
 Calls a specified method on each item (assuming they're objects and have a method by the given name), and gathers their results in a collection, which is then returned.
 
