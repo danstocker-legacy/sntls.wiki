@@ -1,6 +1,13 @@
 History
 =======
 
+0.3.2
+-----
+
+- Default state for state layers in `sntls.Stateful`
+- `sntls.Stateful.currentState()` added to acquire current state
+- Code cleanup and annotation improvements
+
 0.3.1
 -----
 
