@@ -94,4 +94,6 @@ Returns the string representation for the path, keys separated by dots.
 
 ####Example
 
-`sntls.Path.create(['test', 'path']).toString() // "test.path"`
+```javascript
+sntls.Path.create(['test', 'path']).toString() // "test.path"
+```
