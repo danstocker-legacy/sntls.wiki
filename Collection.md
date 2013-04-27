@@ -2,7 +2,7 @@ Collections offer ways to manage many objects at a time, change their contents, 
 
 See [[Hash]] for properties implemented in parent class.
 
-###constructor([items])
+###`.create([items])`
 
 The collection constructor accepts an optional argument of initial items.
 

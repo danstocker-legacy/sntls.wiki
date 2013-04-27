@@ -1,6 +1,6 @@
 Class `sntls.Hash` is a common base for all data-aware classes. Its purpose is to provide an simple, and easily extensible interface for conversions between various data structures that are derived from it.
 
-###`.create(items, [readOnly])`
+###`.create([items], [readOnly])`
 
 Creates a new hash instance initialized with `items`, and read only flag set to `readOnly`.
 

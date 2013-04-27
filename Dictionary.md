@@ -2,7 +2,7 @@ Data class that manages lookups and dictionaries of strings. In a dictionary, on
 
 See [[Hash]] for properties implemented in parent class.
 
-###constructor([items])
+###`.create([items])`
 
 ver: 0.3.0
 

@@ -4,7 +4,7 @@ Manages a list of strings or numbers and keeps it prepared for quick access and 
 
 See [[Hash]] for properties implemented in parent class.
 
-###constructor([items])
+###`.create([items])`
 
 Sets up the list with initial items.
 

@@ -1,6 +1,6 @@
 Represents a path in a tree-like structure, where each part of the array corresponds to a node name in the tree. The path is essentially an array of strings.
 
-###constructor(path)
+###`.create(path)`
 
 Constructs path instance and populates it with path information.
 

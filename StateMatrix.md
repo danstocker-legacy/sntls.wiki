@@ -1,6 +1,6 @@
 Associates edges between named vertices with data load. Named "StateMatrix" because it is aimed to be used for storing information about transitions between named states of a class or instance.
 
-###constructor()
+###`.create()`
 
 0.3.0
 
