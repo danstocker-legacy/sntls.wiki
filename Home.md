@@ -26,6 +26,7 @@ Contents
 - [[Stateful]]
 - [[Path]]
 - [[Tree]]
+- [[Built-ins]]
 
 ###Other
 

@@ -170,11 +170,13 @@ c.forEach(function (item, itemName, extraParam) {
 }, 'foo'); // outputs: 'foo1foo', 'bar10foo', 'force100foo'
 ```
 
-###`.forNext(handler)`
+###`.forNext(handler, [comparator])`
 
-ver: 0.1.1, chainable
+ver: 0.1.1 (`comparator`: 0.4.0), chainable
 
 Iterates over collection items and calls the provided handler function on each in the order of item names. Other than that, the method behaves the same way as `.forEach()`.
+
+- `comparator` (function): Optional callback for comparing keys when sorting. The context will be set to the collection so item values may be compared too via `this.items`.
 
 ###`.map(handler, [returnType])`
 

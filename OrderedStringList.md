@@ -1,12 +1,13 @@
 Ordered list extended with functionality specific to strings: fast prefix-based search. Constructor and other methods are identical to those of [`sntls.OrderedList`](OrderedList).
 
-###`.getRangeByPrefix(prefix)`
+###`.getRangeByPrefix(prefix, [excludeOriginal])`
 
-ver: 0.3.0, returns array
+ver: 0.3.0, (`excludeOriginal`: 0.4.0) returns array
 
 Retrieves items from the list matching the specified prefix.
 
 - `prefix` (string)
+- `excludeOriginal` (boolean): Whether to exclude original prefix value from results. Defaults to `false`.
 
 ####Example
 
@@ -14,4 +15,19 @@ Retrieves items from the list matching the specified prefix.
 var osl = sntls.OrderedStringList(['hi', 'hello', 'hire', 'foo']);
 osl.getRangeByPrefix('hi') // ['hi', 'hire']
 osl.getRangeByPrefix('h') // ['hello', 'hi', 'hire']
+```
+
+###`.removeAll(value)`
+
+ver: 0.4.0, chainable
+
+Removes all occurrences of a specific string from the list.
+
+- `value` (string)
+
+####Example
+
+```javascript
+var osl = sntls.OrderedStringList(['hi', 'hello', 'hire', 'hi', 'foo']);
+osl.removeAll('hi') // ['hello', 'hire', 'foo']
 ```

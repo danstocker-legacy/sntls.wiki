@@ -1,5 +1,21 @@
-History
-=======
+0.4.0
+-----
+
+This version introduces breaking API changes:
+
+- Path type arguments no longer accepted as string or array, only as `sntls.Path` instance (see entry about built-ins)
+- `sntls.Path.equal()` renamed to `.equals()`
+
+Other changes
+
+- Strict mode
+- Range operations in `sntls.OrderedList`
+- `sntls.OrderedStringList.removeAll()` for removing all occurrences of a string
+- `sntls.Collection.forNext()` can be supplied a custom comparator
+- Built-in extensions for creating ad-hoc `Path` instances from arrays and strings
+- Bug fixes and performance improvements
+- Additional tests for existing code
+- Annotation improvements
 
 0.3.2
 -----

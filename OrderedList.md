@@ -64,6 +64,15 @@ Removes all items specified in `values` and returns a reference to the OrderedLi
 
 - `values` (string[],number[]): Array of values to be removed.
 
+###`.removeRange(startValue, endValue)`
+
+ver: 0.4.0, returns starting position of removed items
+
+Removes a range from the list starting from startValue up to but not including endValue. Neither `startValue` nor `endValue` has to be present in the list.
+
+- `startValue` (string,number)
+- `endValue` (string,number)
+
 ###`.clear()`
 
 ver: 0.3.0, chainable
@@ -74,7 +83,7 @@ Empties the list, returns reference to instance.
 
 ver: 0.3.0, returns number
 
-Determines the array position where the specified value would be spliced into or out of the list.
+Determines the lowest array position where the specified value would be spliced into or out of the list.
 
 - `value` (string,number): Value being searched in the list.
 

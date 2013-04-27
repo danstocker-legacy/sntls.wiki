@@ -37,7 +37,7 @@ ver: 0.3.0, returns `sntls.Path` or derived
 
 Prepends the current path with the specified path.
 
-- `path` (string,string[],sntls.Path): Path to prepend the current path with.
+- `path` (sntls.Path): Path to prepend the current path with.
 
 ####Example
 
@@ -70,13 +70,13 @@ version 0.3.0: returns object
 
 Same as `.resolve()` except when path does not exist on context, it creates it.
 
-###`.equal(path)`
+###`.equals(path)`
 
-ver: 0.3.0, returns boolean
+ver: 0.4.0, returns boolean
 
-Checks whether current path and remote path are identical by value.
+Checks whether current path and provided path are identical by value.
 
-- `path` (string,string[],sntls.Path): Path in any of the available representations
+- `path` (sntls.Path): Operand
 
 ####Example
 
@@ -84,6 +84,22 @@ Checks whether current path and remote path are identical by value.
 var p = sntls.Path.create('foo.bar');
 p.equal('foo.bar') // true
 p.equal('hello.world') // false
+```
+
+###`.isRelativeTo(path)`
+
+ver: 0.4.0, returns boolean
+
+Checks whether the current path is relative to the provided path.
+
+- `path` (sntls.Path): Operand
+
+####Example
+
+```javascript
+var p = sntls.Path.create('foo.bar');
+p.isRelativeTo('foo') // true
+p.isRelativeTo('foo.bar.hello') // false
 ```
 
 ###`.toString()`
