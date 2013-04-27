@@ -109,3 +109,9 @@ ol.getRange('bar', 'foo') // ['bar', 'bee', 'foo']
 ol.getRange('a', 'bee') // ['ban', 'bar', 'bee']
 ol.getRange('foo', 'fun') // ['foo']
 ```
+
+###`.getRangeAsHash(startValue, endValue)`
+
+ver: 0.4.0, returns `sntls.Hash`
+
+Same as `.getRange()` except result array is wrapped in a `sntls.Hash` object.

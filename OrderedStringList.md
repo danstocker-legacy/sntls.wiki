@@ -19,6 +19,12 @@ osl.getRangeByPrefix('hi') // ['hi', 'hire']
 osl.getRangeByPrefix('h') // ['hello', 'hi', 'hire']
 ```
 
+###`.getRangeByPrefixAsHash(prefix, [excludeOriginal])`
+
+ver: 0.4.0, returns `sntls.Hash`
+
+Same as `.getRangeByPrefix()` except result array is wrapped in a `sntls.Hash` object.
+
 ###`.removeAll(value)`
 
 ver: 0.4.0, chainable
