@@ -26,7 +26,7 @@ Contents
 - [[StateMatrix]]
 - [[Stateful]]
 - [[Path]]
-- [[Tree]]
+- [[Tree]] (undocumented until feature-ready)
 - [[Built-ins]]
 
 ###Other
