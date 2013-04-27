@@ -1,14 +1,10 @@
 Collections offer ways to manage many objects at a time, change their contents, or perform operations on them as if they were one.
 
+See [[Hash]] for properties implemented in parent class.
+
 ###constructor([items])
 
 The collection constructor accepts an optional argument of initial items.
-
-###`.items`
-
-ver: 0.1.0, type: Object
-
-Object buffer that stores collection items. Writable and public, but for *read-only* operations only. Changing its contents directly may lead to inconsistent collection state.
 
 ###`.count`
 

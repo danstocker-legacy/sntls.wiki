@@ -1,5 +1,7 @@
 Data class that manages lookups and dictionaries of strings. In a dictionary, one entry may have a list of counterparts. `sntls.Dictionary` handles item multiplicity seamessly.
 
+See [[Hash]] for properties implemented in parent class.
+
 ###constructor([items])
 
 ver: 0.3.0
@@ -8,13 +10,7 @@ Constructs a dictionary, initialized with the items passed in the optional argum
 
 - `items` (object): Initial dictionary item buffer.
 
-###`.items`
-
-ver: 0.3.0, type: object
-
-Dictionary buffer. For read-only use only.
-
-###`addItem(key, value)`
+###`.addItem(key, value)`
 
 ver: 0.3.0, chainable
 

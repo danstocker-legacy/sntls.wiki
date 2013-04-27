@@ -2,6 +2,8 @@ Journaling collections are an extension of the general collection, adding a feat
 
 `JournalingCollection` overrides methods `.setItem()`, `.deleteItem()`, and `.clear()`.
 
+See [[Collection]] and [[Hash]] for properties and methods implemented in parent classes.
+
 ###`.log`
 
 ver: 0.1.2, type: array

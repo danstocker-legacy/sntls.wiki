@@ -9,6 +9,7 @@ This version introduces breaking API changes:
 Other changes
 
 - Strict mode
+- Data classes have a common ancestor: `sntls.Hash`
 - Range operations in `sntls.OrderedList`
 - `sntls.OrderedStringList.removeAll()` for removing all occurrences of a string
 - `sntls.Collection.forNext()` can be supplied a custom comparator

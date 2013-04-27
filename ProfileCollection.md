@@ -1,5 +1,7 @@
 Shorthand for a (specified) collection of Profile objects. Doesn't add any features of its own.
 
+See [[Collection]] for properties and methods implemented in parent class.
+
 ###Example
 
 ```javascript

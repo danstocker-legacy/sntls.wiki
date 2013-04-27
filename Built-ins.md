@@ -1,11 +1,9 @@
-Sntls adds methods to built-in objects like `Array`, and `String` for and only for performing ad-hoc type conversions.
+Sntls extends built-in objects like `Array`, and `String` for and only for performing ad-hoc type conversions to and only to certain Sntls (or derived) classes.
 
 `Array`
 -------
 
 - `Array.prototype.toPath()`: Creates a `sntls.Path` instance based on the array. The array will be the internal `.asArray` buffer of the new path object.
-- `Array.prototype.toOrderedList()`: Creates a `sntls.OrderedList` instance based on the array. The array will be the internal `.items` buffer of the list.
-- `Array.prototype.toOrderedStringList()`: Creates a `sntls.OrderedStringList` instance based on the array. The array will be the internal `.items` buffer of the list.
 
 `String`
 -------

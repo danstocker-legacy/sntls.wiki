@@ -2,17 +2,13 @@ ver: 0.3.0
 
 Manages a list of strings or numbers and keeps it prepared for quick access and queries.
 
+See [[Hash]] for properties implemented in parent class.
+
 ###constructor([items])
 
 Sets up the list with initial items.
 
 - `items` (string[],number[]): Array of strings or numbers.
-
-###`.items`
-
-ver: 0.3.0
-
-Sorted array buffer holding list items. Exposed for *read-only* or protected operations only.
 
 ###`.addItem(value)`
 
