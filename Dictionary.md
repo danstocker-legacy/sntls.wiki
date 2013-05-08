@@ -68,6 +68,14 @@ var left = sntls.Dictionary.create({foo: 'bar', hello: ['world', 'all']}),
 left.combineWith(right).items // {foo: "BAR", hello: "ALL"}
 ```
 
+###`.combineWithSelf(dictionary)`
+
+ver: 0.5.0, returns `sntls.Dictionary`
+
+Combines current dictionary itself.
+
+See `.combineWith()`
+
 ###`.reverse()`
 
 ver: 0.3.0, returns `sntls.Dictionary`

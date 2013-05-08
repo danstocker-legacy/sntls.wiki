@@ -1,3 +1,37 @@
+0.5.0
+-----
+
+This version introduces breaking API changes:
+
+- A lot of the method names in `sntls.Collection` were renamed for compliance with semantic naming conventions, and avoiding possible conflicts with built-in types that may serve as basis for specified collections. (Esp. `Array`)
+    - `.keys()` -> `.getKeys()`
+    - `.filter()` -> `.filterByExpr()` (avoids `Array` conflict)
+    - `.asArray()` -> `.getValues()`
+    - `.asSortedArray()` -> `.getSortedValues()`
+    - `.forEach()` -> `.forEachItem()` (avoids `Array` conflict)
+    - `.forNext()` -> `.forEachItemSorted()`
+    - `.map()` -> `.mapContents()` (avoids `Array` conflict)
+    - `.callEach()` -> `.callOnEachItem()`
+- `OrderedStringCollection.removeAll()` renamed to `.removeEvery()`
+
+Other changes
+
+- `Hash` to `Collection` may be specified a return (collection-based) type
+- `Collection.filterByKeys()` filters collection by a list of specified item names (keys)
+- Getters for `Collection` item keys, values, and sorted values as `Hash`
+    - `.getKeysAsHash()`
+    - `.getValuesAsHash()`
+    - `.getSortedValuesAsHash()`
+- Pre-defined specified collections based on built-in types
+    - `sntls.ArrayCollection`
+    - `sntls.DateCollection`
+    - `sntls.StringCollection`
+- Collections buffer type (`Array` or `Object`) is retained by methods that return a collection.
+- `Dictionary` retains buffer type (`Array` or `Object`) of left operand on `.combineWith()`.
+- `Dictionary.combineWithSelf()` combines dictionary with itself.
+- Performance improvements
+- Internal re-structuring
+
 0.4.0
 -----
 

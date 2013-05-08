@@ -99,9 +99,9 @@ Merges current collection with another collection. Collections must have common 
 
 - `collection` (Collection)
 
-###`.keys([re])`
+###`.getKeys([re])`
 
-ver: 0.1.0, returns: array of string
+ver: 0.5.0 (0.1.0), returns: array of string
 
 Retrieves item keys as an array, optionally filtered by a RegExp or string prefix. The order of keys in the array is not defined.
 
@@ -113,13 +113,29 @@ var c = sntls.Collection.create({
     bar: 10,
     force: 100
 });
-c.keys(); // ['foo', 'bar', 'force']
-c.keys('fo'); // ['foo', 'force']
+c.getKeys(); // ['foo', 'bar', 'force']
+c.getKeys('fo'); // ['foo', 'force']
 ```
 
-###`.filter(selector)`
+###`.getKeysAsHash([re])`
 
-ver: 0.1.0, returns: `sntls.Collection`
+ver: 0.5.0, returns: `sntls.Hash`
+
+Returns collection keys wrapped in a hash instance.
+
+See `.getKeys()`
+
+###`.filterByKeys(itemNames)`
+
+ver: 0.5.0, returns: `sntls.Collection`
+
+Filters the collection by selecting only the items with the specified names and returning the result in a collection of the same type.
+
+- `itemNames` (string[]): List of item names to be included in the result.
+
+###`.filterByExpr(selector)`
+
+ver: 0.5.0 (0.1.0), returns: `sntls.Collection`
 
 Filters collection according to a selector expression. The returned collection will be an instance of the same class as the current collection, and will contain items fitting the selector.
 
@@ -129,28 +145,44 @@ Filters collection according to a selector expression. The returned collection w
 
 ```javascript
 // filters items with value higher than 50
-c.filter(function (itemName) {
+c.filterByExpr(function (itemName) {
     return this > 50;
 }).items; // {force: 100}
 ```
 
-###`.asArray()`
+###`.getValues()`
 
-ver: 0.1.0, returns: array
+ver: 0.5.0 (0.1.0), returns: array
 
 Retrieves collection items in an array, without item name information. Item order is not defined.
 
-###`.asSortedArray(comparator)`
+###`.getValuesAsHash()`
 
-ver: 0.1.0, returns: array
+ver: 0.5.0, returns: `sntls.Hash`
+
+Returns collection values wrapped in a hash instance.
+
+See `.getValues()`
+
+###`.getSortedValues(comparator)`
+
+ver: 0.5.0 (0.1.0), returns: array
 
 Retrieves collection items in an array, without name information, odered by item names, or, when a comparator function is specified, in the order defined by that (see `Array.sort()`).
 
 - `comparator` (function): Comparator function for sorting items by item names.
 
-###`.forEach(handler)`
+###`.getSortedValuesAsHash(comparator)`
 
-ver: 0.3.0, chainable
+ver: 0.5.0, returns: `sntls.Hash`
+
+Returns collection values sorted and wrapped in a hash instance.
+
+See `.getSortedValues()`
+
+###`.forEachItem(handler)`
+
+ver: 0.5.0 (0.3.0), chainable
 
 Iterates over collection items and calls the provided handler function on each. Iteration order is undefined.
 
@@ -161,22 +193,22 @@ Iteration commences according to the **initial state** of the collection, with r
 ####Example
 
 ```javascript
-c.forEach(function (item, itemName, extraParam) {
+c.forEachItem(function (item, itemName, extraParam) {
     alert(itemName + item + extraParam);
 }, 'foo'); // outputs: 'foo1foo', 'bar10foo', 'force100foo'
 ```
 
-###`.forNext(handler, [comparator])`
+###`.forEachItemSorted(handler, [comparator])`
 
-ver: 0.1.1 (`comparator`: 0.4.0), chainable
+ver: 0.5.0 (0.1.1) (`comparator`: 0.4.0), chainable
 
 Iterates over collection items and calls the provided handler function on each in the order of item names. Other than that, the method behaves the same way as `.forEach()`.
 
 - `comparator` (function): Optional callback for comparing keys when sorting. The context will be set to the collection so item values may be compared too via `this.items`.
 
-###`.map(handler, [returnType])`
+###`.mapContents(handler, [returnType])`
 
-ver: 0.3.0, returns: `sntls.Collection`
+ver: 0.5.0 (0.3.0), returns: `sntls.Collection`
 
 Maps a collection to a new collection of type `returnType`, using the specified handler to create each item in the new collection.
 
@@ -186,16 +218,16 @@ Maps a collection to a new collection of type `returnType`, using the specified 
 ####Example
 
 ```javascript
-c.map(function (item) {
+c.mapContents(function (item) {
     return 'hello' + item;
 }, sntls.Collection.of(String));
 ```
 
 This will return a specified (string) collection with the items: `{foo: "hello1", bar: "hello10", force: "hello100"}`.
 
-###`.callEach(methodName)`
+###`.callOnEachItem(methodName)`
 
-ver: 0.1.0, returns: `sntls.Collection`
+ver: 0.5.0 (0.1.0), returns: `sntls.Collection`
 
 Calls a specified method on each item (assuming they're objects and have a method by the given name), and gathers their results in a collection, which is then returned.
 
@@ -210,5 +242,5 @@ var c = sntls.Collection.create({
     foo: "bar",
     hello: "world"
 });
-c.callEach('split').items; // {foo: ['b', 'a', 'r'], hello: ['h', 'e', 'l', 'l', 'o']}
+c.callOnEachItem('split').items; // {foo: ['b', 'a', 'r'], hello: ['h', 'e', 'l', 'l', 'o']}
 ```
