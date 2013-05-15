@@ -1,3 +1,26 @@
+0.6.0
+-----
+
+This version introduces the following breaking change:
+
+- Methods of `sntls.Dictionary` dealing with string values moved to new class `sntls.StringDictionary`. If you're using these methods, instantiate a `StringDictionary` instead of `Dictionary`. `Dictionary` is now a general dictionary able to manage any value type.
+    - `.combineWith()`
+    - `.reverse()`
+
+Other changes:
+
+- Read only mode (and support for it) eliminated from classes based on `sntls.Hash`. Implementing RO behavior could not be guaranteed in derived classes.
+- Data manipulation methods added to `sntls.Dictionary`
+    - `.removeItem()`
+    - `.removeItems()`
+- Counting items and values in `sntls.Dictionary`
+- Key-value reversal in `sntls.StringDictionary` may take an argument specifying item buffer type of reversed dictionary.
+- Extraction of keys and values, as well as clearing items moved to `sntls.Hash`, making it available to all `Hash`-based classes.
+- Type of combined dictionary in `StringDictionary.combineWith()` is determined by right operand.
+- Key extraction improved in `sntls.Collection`.
+- Built-in extensions in `sntls.Path` are now non-enumerable.
+- Various fixes and improvements
+
 0.5.0
 -----
 

@@ -150,20 +150,6 @@ c.filterByExpr(function (itemName) {
 }).items; // {force: 100}
 ```
 
-###`.getValues()`
-
-ver: 0.5.0 (0.1.0), returns: array
-
-Retrieves collection items in an array, without item name information. Item order is not defined.
-
-###`.getValuesAsHash()`
-
-ver: 0.5.0, returns: `sntls.Hash`
-
-Returns collection values wrapped in a hash instance.
-
-See `.getValues()`
-
 ###`.getSortedValues(comparator)`
 
 ver: 0.5.0 (0.1.0), returns: array
