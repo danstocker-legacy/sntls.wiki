@@ -19,6 +19,7 @@ This version introduces the following breaking change:
 
 - Methods of `sntls.Dictionary` dealing with string values moved to new class `sntls.StringDictionary`. If you're using these methods, instantiate a `StringDictionary` instead of `Dictionary`. `Dictionary` is now a general dictionary able to manage any value type.
     - `.combineWith()`
+    - `.combineWithSelf()`
     - `.reverse()`
 
 Other changes:
