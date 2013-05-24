@@ -1,3 +1,17 @@
+0.7.0
+-----
+
+This version introduces the following breaking change:
+
+- Key extraction and filtering methods in `sntls.Collection` separated by argument type:
+    - `.getKeys()` -> `.getKeysByPrefix({string})` and `.getKeysByRegExp({RegExp})`
+    - `.getKeysAsHash()` -> `.getKeysByPrefixAsHash({string})` and `.getKeysByRegExpAsHash({string})`
+    - `.filterByExpr()` -> `.filterByPrefix({string})`, `.filterByRegExp({RegExp})`, and `.filterBySelector({function})`
+
+Other changes:
+
+- `sntls.Dictionary.getItem()` accepts numeric key argument
+
 0.6.0
 -----
 

@@ -99,13 +99,13 @@ Merges current collection with another collection. Collections must have common 
 
 - `collection` (Collection)
 
-###`.getKeys([re])`
+###`.getKeysByPrefix(prefix)`
 
-ver: 0.5.0 (0.1.0), returns: array of string
+ver: 0.7.0, returns: array of strings
 
-Retrieves item keys as an array, optionally filtered by a RegExp or string prefix. The order of keys in the array is not defined.
+Retrieves item keys as an array, filtered by a prefix. The order of keys in the array is not defined.
 
-- `re` (RegExp,string): Filter expression. Only those item names will be returned that fit the regexp or prefix.
+- `prefix` (string): Key prefix that keys must match in order to  be included in the result.
 
 ```javascript
 var c = sntls.Collection.create({
@@ -113,17 +113,41 @@ var c = sntls.Collection.create({
     bar: 10,
     force: 100
 });
-c.getKeys(); // ['foo', 'bar', 'force']
-c.getKeys('fo'); // ['foo', 'force']
+c.getKeysByPrefix('fo'); // ['foo', 'force']
 ```
 
-###`.getKeysAsHash([re])`
+###`.getKeysByRegExp(regExp)`
 
-ver: 0.5.0, returns: `sntls.Hash`
+ver: 0.7.0, returns: array of string
+
+Retrieves item keys as an array, filtered by a RegExp. The order of keys in the array is not defined.
+
+- `regExp` (RegExp): Regular expression that keys must match in order to  be included in the result.
+
+```javascript
+var c = sntls.Collection.create({
+    foo: 1,
+    bar: 10,
+    force: 100
+});
+c.getKeysByRegExp(/^..r/); // ['bar', 'force']
+```
+
+###`.getKeysByPrefixAsHash(prefix)`
+
+ver: 0.7.0, returns: `sntls.Hash`
 
 Returns collection keys wrapped in a hash instance.
 
-See `.getKeys()`
+See `.getKeysByPrefix()`
+
+###`.getKeysByRegExpAsHash(regExp)`
+
+ver: 0.7.0, returns: `sntls.Hash`
+
+Returns collection keys wrapped in a hash instance.
+
+See `.getKeysByRegExp()`
 
 ###`.filterByKeys(itemNames)`
 
@@ -133,20 +157,42 @@ Filters the collection by selecting only the items with the specified names and 
 
 - `itemNames` (string[]): List of item names to be included in the result.
 
-###`.filterByExpr(selector)`
+###`.filterByPrefix(prefix)`
 
-ver: 0.5.0 (0.1.0), returns: `sntls.Collection`
+ver: 0.7.0, returns: `sntls.Collection`
 
-Filters collection according to a selector expression. The returned collection will be an instance of the same class as the current collection, and will contain items fitting the selector.
+Filters collection by matching keys against the specified prefix.
 
-- `selector` (function,string,RegExp): Expression that specifies which items to keep in the filtered result. When string or RegExp, the same rules apply as with `.keys()`. When function, `selector` receives the item as `this` and the item name as first argument, and is expected to return true or false depending on whether the current item is to be included in the filtered result.
+The returned collection will be an instance of the same class as the current collection, and will contain items fitting the argument.
+
+- `prefix` (string)
+
+###`.filterByRegExp(regExp)`
+
+ver: 0.7.0, returns: `sntls.Collection`
+
+Filters collection by matching keys against the specified regular expression.
+
+The returned collection will be an instance of the same class as the current collection, and will contain items fitting the argument.
+
+- `regExp` (RegExp)
+
+###`.filterBySelector(selector)`
+
+ver: 0.7.0, returns: `sntls.Collection`
+
+Filters collection applying the specified selector function to each item and returning a new collection including those that returned `true`.
+
+The returned collection will be an instance of the same class as the current collection, and will contain items fitting the argument.
+
+- `selector` (function): Selector function. Receives the collection instance as `this`, the current item as first argument, and the name of the current item as second argument.
 
 ####Example
 
 ```javascript
 // filters items with value higher than 50
-c.filterByExpr(function (itemName) {
-    return this > 50;
+c.filterByExpr(function (item, itemName) {
+    return item > 50;
 }).items; // {force: 100}
 ```
 
