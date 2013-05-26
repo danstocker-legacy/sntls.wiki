@@ -1,3 +1,16 @@
+0.7.2
+-----
+
+- Package dependencies updated to work in IE8.
+- ES3 specific code removed from `sntls.Collection`
+
+0.7.1
+-----
+
+Identical to 0.7.0
+
+Re-published to npm due to broken package.
+
 0.7.0
 -----
 
