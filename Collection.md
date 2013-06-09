@@ -14,11 +14,13 @@ Number of items in the collection. Writable, but not to be changed externally.
 
 ###`.of(template)`
 
-ver: 0.1.1, returns: `sntls.Collection`
+ver: 0.8.0 (0.1.1), returns: `sntls.Collection`
 
-Creates a **specified collection** that is based on a template object. Specified collections inherit all methods from the template except for `.init` if there is any. Calling such methods call the same function on each collection item and return a generic collection with the results.
+Creates a **specified collection** that is modeled on a template object. Specified collections inherit all methods from the template except those that would be in conflict with the collection class on which they're based. Conflicting methods may be invoked indirectly through `.callOnEachItem()`.
 
-- `template` (string[],object,troop.Base,function): Any object that contains method names either in an array, or as indexes in an object. From Troop classes only the methods added by the topmost extension are considered. Functions are treated as constructors, and `.of()` works with their `.prototype` the same way with any other object passed.
+Methods 'inherited' from the template call the corresponding function on each collection item and return a generic collection with the results, except when *all* items return themselves, in which case the original collection is returned. In other words, chainable methods of the template remain chainable on the collection.
+
+- `template` (string[],object,troop.Base,function): Any object that contains method names either in an array, or as indexes in an object. From Troop classes only the methods added by the topmost extension will be taken. Functions are treated as constructors, and `.of()` works with their `.prototype` the same way with any other object passed.
 
 ####Examples
 
@@ -259,9 +261,9 @@ This will return a specified (string) collection with the items: `{foo: "hello1"
 
 ###`.callOnEachItem(methodName)`
 
-ver: 0.5.0 (0.1.0), returns: `sntls.Collection`
+ver: 0.8.0 (0.1.0), returns: `sntls.Collection`
 
-Calls a specified method on each item (assuming they're objects and have a method by the given name), and gathers their results in a collection, which is then returned.
+Calls a specified method on each item (assuming they're objects and have a method by the given name), and gathers their results in a collection, which is then returned. When the method in question was chainable on *all* items, the collection is returned, similarly to `.of()`.
 
 - `methodName` (string): Name of method to be called one each item.
 

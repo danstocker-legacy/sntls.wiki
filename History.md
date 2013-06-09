@@ -1,3 +1,26 @@
+0.8.0
+-----
+
+This version introduces breaking changes to `sntls.Path` and `sntls.Collection`:
+
+- Path components (keys) are now URI encoded, to ensure 1:1 conversion between string and array representation.
+- Path delimiter changed to '>' as consequence of URI encoding.
+- Path modification methods changed to modify path buffer
+    - `.trim()`
+    - `.prepend()`
+- Generated methods in specified collections return the collection (`this`) when and only when *all* item methods have returned themselves.
+- Method conflict resolution in specified collections fixed by letting base collection methods win. Lost methods delegated by the template can still be invoked though `.callOnEachItem()`.
+
+Other changes:
+
+- Single key & value extraction from `sntls.Hash`-based classes.
+    - `.getFirstKey()`: extracts first available key
+    - `.getFirstValue()`: extracts first available value
+- `sntls.Query` added
+- `String.prototype` extended with conversion method to either path or query (depending on content)
+    - `.toPathOrQuery()`
+- Grunt based testing and build
+
 0.7.2
 -----
 
