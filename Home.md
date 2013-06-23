@@ -3,11 +3,25 @@
 Download
 --------
 
-- [sntls-0.8.0.js](https://dl.dropbox.com/u/9258903/JavaScript/sntls-0.8.0.js)
-- [sntls-0.8.0-min.js](https://dl.dropbox.com/u/9258903/JavaScript/sntls-0.8.0-min.js)
+- [sntls-0.10.0.js](https://dl.dropbox.com/u/9258903/JavaScript/sntls-0.10.0.js)
+- [sntls-0.10.0-min.js](https://dl.dropbox.com/u/9258903/JavaScript/sntls-0.10.0-min.js)
 
 Reference
 --------
+
+Reference will be soon released as jsDoc.
+
+- [[Built-ins]]
+
+Behavior:
+
+- [[Profile]]
+- [[ProfileCollection]]
+- [[Profiled]]
+- [[StateMatrix]]
+- [[Stateful]]
+
+Data structures:
 
 - [[Hash]]
 - [[Collection]]
@@ -16,15 +30,6 @@ Reference
 - [[StringDictionary]]
 - [[OrderedList]]
 - [[OrderedStringList]]
-- [[Tree]] (undocumented until feature-ready)
-
-- [[Profile]]
-- [[ProfileCollection]]
-- [[Profiled]]
-- [[StateMatrix]]
-- [[Stateful]]
-
 - [[Path]]
 - [[Query]]
-
-- [[Built-ins]]
+- [[Tree]] (will be included in upcoming jsDoc)

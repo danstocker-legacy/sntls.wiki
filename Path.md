@@ -31,6 +31,14 @@ var p = sntls.Path.create('test>path>it>is');
 p.trim().asArray // ['test', 'path', 'it']
 ```
 
+###`.append(path)`
+
+ver: 0.9.1, returns `sntls.Path` or derived
+
+Appends the specified path to the current path. **Modifies buffer!**
+
+- `path` (sntls.Path): Path to append to the current path.
+
 ###`.prepend(path)`
 
 ver: 0.8.0, returns `sntls.Path` or derived
@@ -45,30 +53,6 @@ Prepends the current path with the specified path. **Modifies buffer!**
 var p = sntls.Path.create('test>path');
 p.prepend('foo.bar').asArray // ['foo', 'bar', 'test', 'path']
 ```
-
-###`.resolve(context)`
-
-version 0.3.0: returns *
-
-Attempts to fetch the data stored on the path relative to the context object. Returns whatever it finds there, or if the specified path does not exist on the context, `undefined`.
-
-- `context` (object): Context object
-
-###Example
-
-```javascript
-var p = sntls.Path.create('foo>bar');
-p.resolve({
-    foo: {bar: 'hello'}
-}) // "hello"
-p.resolve({}) // undefined
-```
-
-###`.resolveOrBuild(context)`
-
-version 0.3.0: returns object
-
-Same as `.resolve()` except when path does not exist on context, it creates it.
 
 ###`.equals(path)`
 

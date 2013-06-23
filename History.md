@@ -1,3 +1,39 @@
+0.10.0
+------
+
+Breaking changes:
+
+- Path resolution functionality removed from `sntls.Path`. It was breaking consistency with classes derived from `Path` (especially `sntls.Query`). Identical functionality has been added to `sntls.Tree`. Affected methods:
+    - `.resolve()`
+    - `.resolveOrBuild()`
+
+Other changes:
+
+- Traversal added to `sntls.Tree`. Consult wiki for details. New classes:
+    - `sntls.TreeWalker`
+    - `sntls.IterativeTreeWalker`
+    - `sntls.RecursiveTreeWalker`
+
+0.9.1
+-----
+
+- Path appending added
+- Various dependency upgrades
+
+0.9.0
+-----
+
+Functionally identical to 0.8.0, but includes a namespace related breaking change.
+
+Namespace exported directly. (As in `var sntls = require('sntls');` when imported.)
+
+0.8.1
+-----
+
+Identical to 0.8.0
+
+Troop upgraded to 0.4.0
+
 0.8.0
 -----
 
