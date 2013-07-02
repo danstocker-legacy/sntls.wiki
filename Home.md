@@ -3,13 +3,13 @@
 Download
 --------
 
-- [sntls-0.10.0.js](https://dl.dropbox.com/u/9258903/JavaScript/sntls-0.10.0.js)
-- [sntls-0.10.0-min.js](https://dl.dropbox.com/u/9258903/JavaScript/sntls-0.10.0-min.js)
+- [sntls-0.10.1.js](https://dl.dropbox.com/u/9258903/JavaScript/sntls-0.10.1.js)
+- [sntls-0.10.1-min.js](https://dl.dropbox.com/u/9258903/JavaScript/sntls-0.10.1-min.js)
 
 Reference
 --------
 
-Reference will be soon released as jsDoc.
+The reference below may be obsolete (latest addition: v0.9.1). A new, auto-generated reference will soon be added.
 
 - [[Built-ins]]
 
@@ -32,4 +32,3 @@ Data structures:
 - [[OrderedStringList]]
 - [[Path]]
 - [[Query]]
-- [[Tree]] (will be included in upcoming jsDoc)

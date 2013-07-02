@@ -1,3 +1,13 @@
+0.10.1
+------
+
+- Added `sntls.QueryPattern` class for describing non-literal key items in a query.
+- Optional splice mode for `sntls.Tree.unsetKey` and `sntls.Tree.unsetPath` for removing items from array nodes.
+- Value expression added to query (eg. `foo>bar^hello` matches `{foo:{bar:"hello"}}`)
+- Traversal-related bugs fixed in `sntls.RecursiveTreeWalker`.
+- Various fixes and improvements
+- Annotations prepared to jsDoc output.
+
 0.10.0
 ------
 
