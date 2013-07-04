@@ -1,3 +1,8 @@
+0.10.2
+------
+
+Library wiki merged in to annotation for aut-generated documentation.
+
 0.10.1
 ------
 
