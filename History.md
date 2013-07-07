@@ -1,3 +1,10 @@
+0.10.3
+------
+
+- Added `Collection.collectProperty()` for quickly gathering item properties.
+- Added `Collection.passEachItemTo()` as alternative to mapping.
+- Documentation updates
+
 0.10.2
 ------
 
