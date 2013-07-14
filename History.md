@@ -1,3 +1,26 @@
+0.11.0
+------
+
+Breaking changes:
+
+- `context` argument added to methods of `sntls.Collection`
+    - `.passEachItemTo()`
+    - `.forEachItemSorted()`
+    - `.mapContents()`
+- Public properties renamed in `sntls.Dictionary`
+    - `.itemCount` -> `.keyCount`
+    - `.valueCount` -> `.itemCount`
+- Public properties renamed in `sntls.JournalingCollection`
+    - In journal entries, property `name` was renamed to `key`.
+
+Other changes:
+
+- `context` argument added to other methods in `sntls.Collection`
+    - `.forEachItem()`
+    - `.filterBySelector()`
+- Various fixes and improvements.
+- Various annotation and documentation improvements.
+
 0.10.3
 ------
 
