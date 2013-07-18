@@ -1,3 +1,16 @@
+0.12.0
+------
+
+Breaking changes:
+
+- Static class `sntls.utils` renamed to `sntls.Utils` to comply with naming conventions (namespaces lowercase, Classes uppercase).
+- `sntls.Collection.mapContents()` renamed to `.mapValues()`.
+
+Other changes:
+
+- Introduced `sntls.Collection.mapKeys()` for mapping collections to a different key set.
+- Extended `sntls.Path.trim()` with an optional parameter `count` specifying the number of keys to remove.
+
 0.11.0
 ------
 
