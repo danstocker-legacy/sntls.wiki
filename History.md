@@ -1,3 +1,12 @@
+0.12.1
+------
+
+- Added optional `offset` and `limit` arguments to range-retrieval methods:
+    - `sntls.OrderedList.getRange()`
+    - `sntls.OrderedList.getRangeAsHash()`
+    - `sntls.OrderedStringList.getRangeByPrefix()`
+    - `sntls.OrderedStringList.getRangeByPrefixAsHash()`
+
 0.12.0
 ------
 
