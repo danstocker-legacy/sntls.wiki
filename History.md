@@ -1,3 +1,8 @@
+0.12.2
+------
+
+- Fixed 'enumerable' attribute of built-in extensions. Now sntls-specific conversion methods for Array and String are no longer visible in eg. console logs.
+
 0.12.1
 ------
 
