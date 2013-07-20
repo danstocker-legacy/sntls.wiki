@@ -1,3 +1,19 @@
+0.13.0
+------
+
+Breaking changes:
+
+- On-demand counters in Hash-based classes: uninitialized until first iteration.
+- Property `.count` renamed to `.keyCount` in `sntls.Collection`
+
+Other changes:
+
+- Counter getter methods introduced in:
+    - `sntls.Hash`: `.getKeyCount()`
+    - `sntls.Dictionary`: `.getItemCount()`
+
+Both applies to subclasses too.
+
 0.12.2
 ------
 
