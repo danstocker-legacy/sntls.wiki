@@ -1,3 +1,15 @@
+0.14.0
+------
+
+Breaking changes:
+
+- Buffer type option removed from `sntls.StringCollection.reverse()`
+- `sntls.Collection.mapKeys()` always returns new collection with object type buffer.
+
+Other changes:
+
+- Introduced `sntls.Hash.changeBufferTypeTo()` for switch hash buffer type between `Array` and `Object`.
+
 0.13.0
 ------
 
