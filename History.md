@@ -1,3 +1,8 @@
+0.14.1
+------
+
+`sntls.Collection.of()` now delegates all methods from the template's prototype chain if the template is a Troop class.
+
 0.14.0
 ------
 
