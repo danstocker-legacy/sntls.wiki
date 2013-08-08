@@ -1,3 +1,10 @@
+0.14.2
+------
+
+- Callbacks in unset methods in `sntls.Tree` now receive modified value as second argument.
+- `sntls.Path` introduces `.getLastKey()`, `.appendKey()`, and `.prependKey()`.
+- Various fixes.
+
 0.14.1
 ------
 
