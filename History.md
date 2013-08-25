@@ -1,3 +1,29 @@
+0.15.0
+------
+
+This release introduces a couple of major improvements based on the new, multiple-inheritance-like trait mechanism of Troop 0.7.0.
+
+Breaking changes:
+
+- Renames `Path.trim()` to `Path.trimRight()`
+- Renames trait initializers in accordance w/ new trait rules:
+    - `sntls.Stateful.initStateful() -> `sntls.Stateful.init()`
+    - `sntls.Profiled.initProfiled() -> `sntls.Profiled.init()`
+
+Other changes:
+
+- Introduces new traits:
+    - `sntls.Documented` for storing basic metadata (class name, instance ID) on classes & instances.
+    - `sntls.Managed` for keeping track of instances of a class and accessing them by their unique IDs.
+    - `sntls.Progenitor` for establishing parent-children relations between instances (of the same class or different classes bearing this trait).
+- Introduces new class: `sntls.Lineage` for keeping track of instance ancestry.
+- Introduces `Path.trimLeft()`
+- Introduces to `sntls.Collection`:
+    - `.createWithEachItem()`
+    - `.filterByType()`
+- Removes certain unnecessary assertions
+- Various documentation improvements
+
 0.14.2
 ------
 
