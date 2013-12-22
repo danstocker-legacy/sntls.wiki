@@ -1,3 +1,23 @@
+0.16.0
+------
+
+Breaking changes:
+
+- Renames `QueryPattern` to the more expressive `KeyValuePattern`.
+    - Adds `.toKVP()` shorthand to `String` and `Array` as equivalent to `.toKeyValuePattern()`.
+
+Other changes:
+
+- Introduces `Set` for basic set operations.
+- Adds `Path.isRootOf()` and `Query.isRootOf()` as an opposite to `.isRelativeTo()`.
+- Fixes path deletion bug in `Tree`.
+- Fixes filtering collections by keys.
+- Fixes property collection in `Collection`.
+- Moves item getter and cloning methods to `Hash`, previously only available in `Collection`.
+- Adds `Dictionary.clone()`.
+- Adds conversion methods to `Array` to all `Hash`-based classes of *sntls*.
+- Various fixes and improvements
+
 0.15.0
 ------
 

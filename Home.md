@@ -5,5 +5,5 @@
 Download
 --------
 
-- [sntls-0.15.0.js](https://dl.dropbox.com/u/9258903/JavaScript/sntls-0.15.0.js)
-- [sntls-0.15.0-min.js](https://dl.dropbox.com/u/9258903/JavaScript/sntls-0.15.0-min.js)
+- [sntls-0.16.0.js](https://dl.dropbox.com/u/9258903/JavaScript/sntls-0.16.0.js)
+- [sntls-0.16.0-min.js](https://dl.dropbox.com/u/9258903/JavaScript/sntls-0.16.0-min.js)
