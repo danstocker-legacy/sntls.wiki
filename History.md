@@ -1,3 +1,8 @@
+0.16.1
+------
+
+Updates all `Hash`-based classes to add conversion methods to `sntls.Hash` using `troop` 0.7.2's postponed amendment feature.
+
 0.16.0
 ------
 
