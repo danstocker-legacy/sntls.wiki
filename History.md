@@ -1,3 +1,39 @@
+0.16.2
+------
+
+This version brings an important addition to querying trees. From no on, individual key-value patterns in a `Query` may be marked as return value, allowing for complex queries to be expressed in a more concise form and be executed a lot faster.
+
+For instance, let's assume that the tree `people` contains person nodes that have `name` and `gender` fields. In order to get the names of all girls prior to this update you would have to do something like this:
+
+    people
+        // obtaining all paths to matching gender fields
+        .queryPathsAsHash('person>|>gender^female'.toQuery())
+        // changing gender paths to name paths
+        .toCollection()
+        .callOnEachItem('trimRight')
+        .callOnEachItem('appendKey', 'name')
+        // querying name fields
+        .passEachItemTo(people.getNode, people)
+        .items
+
+Which now would look like:
+
+    people
+        // querying person records w/ matching gender
+        .queryValuesAsHash('person>{|}>gender^female'.toQuery())
+        .toTree()
+        // querying names from matching records
+        .queryValues('|>name'.toQuery())
+
+Check this [jsFiddle](http://jsfiddle.net/danstocker/5Zzj4/) for more details.
+
+Other changes:
+
+- Adds optional bracket and curly brace marker to `KeyValuePattern`. Markers do not influence pattern matching, and have no meaning on their own.
+    - When converting from string, use brackets / curly braces, eg. `'{foo^bar}'.toKVP()`
+    - `.setMarker()` sets marker on a KVP.
+    - `.getMarker()` obtains marker for a KVP.
+
 0.16.1
 ------
 
