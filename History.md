@@ -1,3 +1,8 @@
+0.16.4
+------
+
+- Fixes callback handling in `Tree.unsetKey()` and `Tree.unsetPath()` when path is root (empty);
+
 0.16.3
 ------
 
