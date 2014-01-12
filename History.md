@@ -1,7 +1,16 @@
+0.16.3
+------
+
+- Allows unsetting empty paths in `Tree`, being equivalent to calling.clear()
+    - `.unsetNode([].toPath())`
+    - `.unsetKey([].toPath())`
+    - `.unsetPath([].toPath())`
+- Adds `Tree.moveNode(fromPath, toPath)` for moving nodes in a single step. Uses `.unsetNode()` and `.setNode()` internally.
+
 0.16.2
 ------
 
-This version brings an important addition to querying trees. From no on, individual key-value patterns in a `Query` may be marked as return value, allowing for complex queries to be expressed in a more concise form and be executed a lot faster.
+This version brings an important addition to querying trees. From now on, individual key-value patterns in a `Query` may be marked as return value, allowing for complex queries to be expressed in a more concise form and be executed a lot faster.
 
 For instance, let's assume that the tree `people` contains person nodes that have `name` and `gender` fields. In order to get the names of all girls prior to this update you would have to do something like this:
 
