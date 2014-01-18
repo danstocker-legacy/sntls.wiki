@@ -1,3 +1,8 @@
+0.16.5
+------
+
+- Fixes query - path matching algorithm.
+
 0.16.4
 ------
 
