@@ -1,3 +1,15 @@
+0.17.0
+------
+
+Breaking changes:
+
+- Skipper key-value pattern now able to skip zero keys in the path. Until now, the expression `'\>foo'.toQuery()` was unable to traverse the path `'foo'.toPath()`. This is a powerful change for building lookup indexes. For instance, one can build an index tree of tags or keywords, and see if any path matches a subset of those keywords. Eg. `'\>bar>\>foo>\'.toQuery()` would fetch all nodes from the tree having both 'bar' and 'foo' on their paths (in this order).
+
+Other changes:
+
+- Adds `KeyValuePattern.matchesValue()`.
+- Adds new symbol for matching primitive values: `"`. The query `'foo>bar>"'.toQuery()` will match all leaf nodes right under `foo>bar`.
+
 0.16.5
 ------
 
