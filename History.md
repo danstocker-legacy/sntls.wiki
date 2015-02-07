@@ -1,3 +1,43 @@
+0.19.0
+------
+
+Breaking change: Removes unused classes
+
+- `Lineage`
+- `Profile`, `ProfileCollection`
+- `Profiled`
+- `Progenitor`
+- `Stateful`
+- `StateMatrix`, `StateMatrixCollection`
+- `JournalingCollection`
+
+The removed classes were made available in [nsntls](https://github.com/danstocker/nsntls).
+
+0.18.0
+------
+
+Breaking changes:
+
+- `sntls.Path` constructor accepts only array. If you need to convert a string to a path, use `String.toPath()` as before. Example: `"hello>world".toPath()`
+- `sntls.Query` constructor accepts only *prepared* query arrays. Prepared arrays contain either strings or `KeyValuePattern` instances. If you need to convert a string, or unprepared array to `Query`, use the conversion methods (`Array.toQuery()` and `String.toQuery`) as before.
+
+0.17.4
+------
+
+Fixes `sntls.Tree.unsetPath()` for paths that don't exist in the tree.
+
+0.17.3
+------
+
+- Adds reverse order to `OrderedList`
+- Adds missing `.clone()` override to `OrderedList`
+- Various improvements and fixes
+
+0.17.1 - 0.17.2
+---------------
+
+Various fixes and improvements.
+
 0.17.0
 ------
 
