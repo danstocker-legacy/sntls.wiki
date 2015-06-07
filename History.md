@@ -1,3 +1,31 @@
+0.20.3
+------
+
+- Fixes `Tree.unsetKey()` for the arguments of the change handler callback.
+- Adds `Tree.appendNode()` for merging objects and arrays into a node.
+- Adds change handler to `Tree.clear()` and `Tree.setNode()`.
+
+0.20.2
+------
+
+Various improvement & fixes
+
+0.20.1
+------
+
+Fixes `Debouncer` for quasi-recursive use.
+
+0.20.0
+------
+
+Breaking change: Changes `Debouncer` to return (Q) promise.
+
+0.19.1
+------
+
+- Adds `sntls.Debouncer`, taken from [candystore](https://github.com/danstocker/candystore)
+- Various improvements & fixes
+
 0.19.0
 ------
 
